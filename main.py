@@ -60,7 +60,12 @@ def main(argv: list[str] | None = None) -> int:
         session, settings.telegram_bot_token, settings.telegram_chat_id, dry_run=args.dry_run
     )
     state = NotifiedStore(settings.state_file)
-    run(raw, notion, telegram, state, settings)
+    triager = None
+    if settings.ai_triage and not args.dry_run:
+        from movidesk_notion.triage import Triager  # optional dependency: anthropic
+
+        triager = Triager()
+    run(raw, notion, telegram, state, settings, triager)
     return 0
 
 

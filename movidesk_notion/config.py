@@ -36,6 +36,7 @@ class Settings:
     telegram_bot_token: str = ""
     telegram_chat_id: str = ""
     state_file: str = "chamados_notificados.json"
+    ai_triage: bool = False
     keywords: list[str] = field(default_factory=_keywords)
 
     @property
@@ -62,4 +63,5 @@ class Settings:
             telegram_bot_token=os.getenv("TELEGRAM_BOT_TOKEN", ""),
             telegram_chat_id=os.getenv("TELEGRAM_CHAT_ID", ""),
             state_file=os.getenv("STATE_FILE", "chamados_notificados.json"),
+            ai_triage=os.getenv("AI_TRIAGE", "").strip().lower() in {"1", "true", "yes", "sim"},
         )
